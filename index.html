@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <h1>
+            <i class="fa-solid fa-layer-group"></i>
+            Kanban Board
+        </h1>
+
+        <div class="header-right">
+
+            <!-- Search -->
+
+            <div class="search-box">
+
+                <i class="fa fa-search"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search task..."
+                >
+
+            </div>
+
+            <!-- Dark Mode -->
+
+            <button id="themeBtn" title="Dark Mode">
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+            <!-- Add Task -->
+
+            <button id="openModalBtn" class="add-btn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Task
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- ================= BOARD ================= -->
+
+    <div class="board">
+
+        <!-- TO DO -->
+
+        <div class="column">
+
+            <div class="column-title">
+
+                <h2>📝 To Do</h2>
+
+                <span id="todoCount">0</span>
+
+            </div>
+
+            <div
+                class="task-list"
+                id="todoList">
+
+            </div>
+
+        </div>
+
+        <!-- IN PROGRESS -->
+
+        <div class="column">
+
+            <div class="column-title">
+
+                <h2>🚀 In Progress</h2>
+
+                <span id="progressCount">0</span>
+
+            </div>
+
+            <div
+                class="task-list"
+                id="progressList">
+
+            </div>
+
+        </div>
+
+        <!-- REVIEW -->
+
+        <div class="column">
+
+            <div class="column-title">
+
+                <h2>🔍 Review</h2>
+
+                <span id="reviewCount">0</span>
+
+            </div>
+
+            <div
+                class="task-list"
+                id="reviewList">
+
+            </div>
+
+        </div>
+
+        <!-- DONE -->
+
+        <div class="column">
+
+            <div class="column-title">
+
+                <h2>✅ Done</h2>
+
+                <span id="doneCount">0</span>
+
+            </div>
+
+            <div
+                class="task-list"
+                id="doneList">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!--                  ADD / EDIT TASK MODAL                    -->
+<!-- ========================================================= -->
+
+<div id="taskModal" class="modal">
+
+    <div class="modal-content">
+
+        <span id="closeModal" class="close">
+
+            &times;
+
+        </span>
+
+        <h2 id="modalTitle">
+
+            Add New Task
+
+        </h2>
+
+        <form id="taskForm">
+
+            <!-- Hidden ID -->
+
+            <input
+                type="hidden"
+                id="taskId"
+            >
+
+            <!-- Task Name -->
+
+            <label>
+
+                Task Title
+
+            </label>
+
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Enter task title"
+                required
+            >
+
+            <!-- Description -->
+
+            <label>
+
+                Description
+
+            </label>
+
+            <textarea
+                id="taskDescription"
+                rows="4"
+                placeholder="Task description"
+                required
+            ></textarea>
+
+            <!-- Priority -->
+
+            <label>
+
+                Priority
+
+            </label>
+
+            <select id="taskPriority">
+
+                <option value="High">
+                    High
+                </option>
+
+                <option value="Medium">
+                    Medium
+                </option>
+
+                <option value="Low">
+                    Low
+                </option>
+
+            </select>
+
+            <!-- Status -->
+
+            <label>
+
+                Status
+
+            </label>
+
+            <select id="taskStatus">
+
+                <option value="todo">
+                    To Do
+                </option>
+
+                <option value="progress">
+                    In Progress
+                </option>
+
+                <option value="review">
+                    Review
+                </option>
+
+                <option value="done">
+                    Done
+                </option>
+
+            </select>
+
+            <!-- Due Date -->
+
+            <label>
+
+                Due Date
+
+            </label>
+
+            <input
+                type="date"
+                id="taskDate"
+                required
+            >
+
+            <!-- Buttons -->
+
+            <div class="modal-buttons">
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Task
+
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelBtn"
+                    class="cancel-btn"
+                >
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!--                     JAVASCRIPT                            -->
+<!-- ========================================================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
